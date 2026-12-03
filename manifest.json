@@ -1,0 +1,18 @@
+{
+  "name": "Mi Dashboard",
+  "short_name": "Dashboard",
+  "description": "Mi primera aplicación de ventas",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f4f9",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

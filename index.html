@@ -3,11 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <meta name="theme-color" content="#101827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mi Dashboard">
+
+  <link rel="manifest" href="manifest.json">
+
   <title>Mi Dashboard</title>
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -25,10 +34,19 @@
       margin-bottom: 22px;
     }
 
-    header p { color: #b9c5d6; margin-bottom: 0; }
+    header p {
+      color: #b9c5d6;
+      margin-bottom: 0;
+    }
 
-    h1 { margin: 0; font-size: 26px; }
-    h2 { font-size: 19px; }
+    h1 {
+      margin: 0;
+      font-size: 26px;
+    }
+
+    h2 {
+      font-size: 19px;
+    }
 
     .cards {
       display: grid;
@@ -43,9 +61,19 @@
       box-shadow: 0 3px 12px #0000000a;
     }
 
-    .card small { color: #697589; }
-    .number { font-size: 25px; font-weight: bold; margin-top: 10px; }
-    .positive { color: #15976b; }
+    .card small {
+      color: #697589;
+    }
+
+    .number {
+      font-size: 25px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .positive {
+      color: #15976b;
+    }
 
     .chart {
       margin-top: 20px;
@@ -77,8 +105,13 @@
     }
 
     @media (max-width: 400px) {
-      body { padding: 15px; }
-      .number { font-size: 21px; }
+      body {
+        padding: 15px;
+      }
+
+      .number {
+        font-size: 21px;
+      }
     }
   </style>
 </head>
@@ -93,6 +126,7 @@
   <h2>Indicadores principales</h2>
 
   <section class="cards">
+
     <div class="card">
       <small>Ventas del mes</small>
       <div class="number">$2.4 M</div>
@@ -116,27 +150,58 @@
       <div class="number">78%</div>
       <small>Avance de la meta</small>
     </div>
+
   </section>
 
   <section class="chart">
+
     <h2>Avance de ventas</h2>
 
     <p>Enero - Marzo</p>
-    <div class="bar"><span style="width:55%"></span></div>
+    <div class="bar">
+      <span style="width:55%"></span>
+    </div>
 
     <p>Abril - Junio</p>
-    <div class="bar"><span style="width:75%"></span></div>
+    <div class="bar">
+      <span style="width:75%"></span>
+    </div>
 
     <p>Julio - Septiembre</p>
-    <div class="bar"><span style="width:90%"></span></div>
+    <div class="bar">
+      <span style="width:90%"></span>
+    </div>
 
     <p>Octubre - Diciembre</p>
-    <div class="bar"><span style="width:78%"></span></div>
+    <div class="bar">
+      <span style="width:78%"></span>
+    </div>
+
   </section>
 
   <footer>
     Mi primera aplicación · Versión de prueba
   </footer>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+
+      window.addEventListener("load", () => {
+
+        navigator.serviceWorker.register("./service-worker.js")
+
+          .then(() => {
+            console.log("Aplicación preparada correctamente");
+          })
+
+          .catch(error => {
+            console.error("Error al registrar:", error);
+          });
+
+      });
+
+    }
+  </script>
 
 </body>
 </html>
