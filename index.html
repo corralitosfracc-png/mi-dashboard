@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Mi Dashboard</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      background: #f1f4f9;
+      color: #172033;
+    }
+
+    header {
+      background: #101827;
+      color: white;
+      padding: 25px;
+      border-radius: 18px;
+      margin-bottom: 22px;
+    }
+
+    header p { color: #b9c5d6; margin-bottom: 0; }
+
+    h1 { margin: 0; font-size: 26px; }
+    h2 { font-size: 19px; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 3px 12px #0000000a;
+    }
+
+    .card small { color: #697589; }
+    .number { font-size: 25px; font-weight: bold; margin-top: 10px; }
+    .positive { color: #15976b; }
+
+    .chart {
+      margin-top: 20px;
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .bar {
+      height: 13px;
+      background: #e7edf5;
+      border-radius: 20px;
+      margin: 15px 0;
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      background: #3979e8;
+      border-radius: 20px;
+    }
+
+    footer {
+      text-align: center;
+      color: #8490a2;
+      font-size: 12px;
+      margin-top: 25px;
+    }
+
+    @media (max-width: 400px) {
+      body { padding: 15px; }
+      .number { font-size: 21px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Mi Dashboard</h1>
+    <p>Resumen ejecutivo · Diciembre 2026</p>
+  </header>
+
+  <h2>Indicadores principales</h2>
+
+  <section class="cards">
+    <div class="card">
+      <small>Ventas del mes</small>
+      <div class="number">$2.4 M</div>
+      <small class="positive">↑ 12.5% vs. mes anterior</small>
+    </div>
+
+    <div class="card">
+      <small>Operaciones</small>
+      <div class="number">38</div>
+      <small class="positive">↑ 8 operaciones</small>
+    </div>
+
+    <div class="card">
+      <small>Inventario</small>
+      <div class="number">126</div>
+      <small>Unidades disponibles</small>
+    </div>
+
+    <div class="card">
+      <small>Meta mensual</small>
+      <div class="number">78%</div>
+      <small>Avance de la meta</small>
+    </div>
+  </section>
+
+  <section class="chart">
+    <h2>Avance de ventas</h2>
+
+    <p>Enero - Marzo</p>
+    <div class="bar"><span style="width:55%"></span></div>
+
+    <p>Abril - Junio</p>
+    <div class="bar"><span style="width:75%"></span></div>
+
+    <p>Julio - Septiembre</p>
+    <div class="bar"><span style="width:90%"></span></div>
+
+    <p>Octubre - Diciembre</p>
+    <div class="bar"><span style="width:78%"></span></div>
+  </section>
+
+  <footer>
+    Mi primera aplicación · Versión de prueba
+  </footer>
+
+</body>
+</html>
